@@ -1,0 +1,33 @@
+const s=new Session()
+const pool=parent.sessions
+function portFor(port,session){
+ const id=session.epoch
+ let order=Promise.resolve()
+ port.onmessage=e=>{order=order.then(()=>{if(session.epoch===id)return session.read(session.reviewData(e.data),id)}).catch(()=>session.lose('Transfer stopped. Reconnect the two views.'))}
+ return {readyState:'open',bufferedAmount:0,send(v){port.postMessage(typeof v==='string'?v:v.slice().buffer)},close(){port.close()}}
+}
+s.reviewData=data=>typeof data==='string'?data:new Uint8Array(new Uint8Array(data)).buffer
+s.start=(join='')=>{
+ s.stop()
+ const code=String(100000+Math.floor(Math.random()*900000))
+ const end=Date.now()+300000
+ const fresh={phase:'waiting',code,end,error:'',peer:'',words:'',confirmed:false,incoming:null,outgoing:null,notice:'',reason:'',sent:null,weak:false}
+ s.emit(fresh)
+ pool.set(window,{s,code,end})
+ if(!join){
+  s.deadline=setTimeout(()=>{s.lose('Codes last five minutes. Get a new one to connect.','expired')},300000)
+  return
+ }
+ const target=[...pool].find(([key,x])=>key!==window&&x.code===join&&x.end>Date.now()&&x.s.state.phase==='waiting')
+ if(!target){s.lose('Type the code from the other view.','code');return}
+ const [owner,other]=target
+ const channel=new MessageChannel()
+ const words=['sun  river  violet','fern  atlas  iris','tide  pebble  lime'][Math.floor(Math.random()*3)]
+ for(const [client,port,label] of [[other.s,channel.port1,window.name],[s,channel.port2,owner.name]]){
+  clearTimeout(client.deadline)
+  client.otherReady=false
+  client.dc=portFor(port,client)
+  client.pc={sctp:{maxMessageSize:16384},close(){}}
+  client.emit({...fresh,phase:'verify',code:'',end:0,words,peer:label})
+ }
+}

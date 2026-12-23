@@ -1,0 +1,91 @@
+.composer{display:flex;flex-direction:column;min-width:0}
+.switch{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:none;padding:4px;border-radius:15px;background:var(--well)}
+.switch::before{content:'';position:absolute;inset:4px 50% 4px 4px;border-radius:12px;background:var(--thumb);box-shadow:0 0 0 1px var(--thumb-line);transition:transform 260ms var(--out)}
+.switch[data-at=text]::before{transform:translateX(100%)}
+.switch button{position:relative;min-height:46px;border-radius:12px;font-weight:560;color:var(--muted);transition:color 160ms ease}
+.switch button[aria-pressed=true]{color:var(--ink)}
+.switch b{min-width:22px;padding:0 6px;border-radius:7px;background:var(--butter);color:var(--on-butter);font-size:0.8125rem;line-height:22px;font-weight:650}
+@media(hover:hover) and (pointer:fine){.switch button:hover{color:var(--ink)}}
+
+.drop{flex:1;flex-direction:column;gap:0;width:100%;margin-top:22px;padding:18px 16px 30px;border:2px dashed var(--butter-line);border-radius:22px;background:var(--butter-pale);text-align:center;user-select:none;transition:background-color 180ms ease,border-color 180ms ease}
+.drop .folder{width:142px;height:102px;margin-bottom:6px}
+.drop-title{font:700 2.125rem/1.12 var(--display);letter-spacing:-.028em;text-wrap:balance}
+.drop-detail{margin:9px 0 26px;font-size:1.0625rem;color:var(--muted)}
+.drop .button{min-height:56px;padding:0 34px;font-size:1.0625rem;border-radius:14px}
+.drop .loop-loader{width:28px}
+.drop:active .button{transform:scale(.97)}
+.drop[data-dragging]{border-style:solid;border-color:var(--ink);background:var(--butter-hover)}
+.drop[data-dragging] .button{visibility:hidden}
+@media(hover:hover) and (pointer:fine){
+ .drop:hover{background:var(--butter-hover)}
+ .drop:hover .button.solid{background:color-mix(in srgb,var(--solid) 86%,var(--paper))}
+}
+
+.queue,.write{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:22px}
+.pane-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pane-head h2+p{margin-top:5px;font-variant-numeric:tabular-nums}
+.add-bottom{display:none}
+.files{flex:1 1 auto;min-height:0;margin-top:16px;border-top:1px solid var(--line)}
+.file{display:flex;align-items:center;gap:13px;min-height:68px;padding:10px 0;transition:opacity 200ms ease}
+.file+.file{border-top:1px solid var(--line)}
+.file[data-state=waiting] .tile{opacity:.5}
+.file[data-state=waiting] .file-name{color:var(--muted)}
+.file-check{color:var(--leaf);margin:0 12px;width:22px;height:22px;stroke-width:2.6}
+.file>.loop-loader{margin:0 6px}
+.file>.icon-button{margin-right:-8px;color:var(--muted)}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+
+.meter{display:flex;align-items:center;gap:16px;margin-top:18px}
+.meter strong{min-width:3.1ch;text-align:right;font:700 1.375rem/1 var(--display)}
+.track{position:relative;flex:1;height:14px;overflow:hidden;border:1.6px solid var(--ink);border-radius:99px;background:var(--card)}
+.track span{position:absolute;inset:0;background:var(--butter);border-right:1.6px solid var(--ink);transition:transform 200ms linear}
+[data-theme=dark] .track{border-color:var(--field-line)}
+.meter.is-waiting .track{border-color:var(--line)}
+.meter.is-waiting .track span{right:70%;border:0;border-radius:99px;background:var(--line)}
+
+.paper{flex:1;display:flex;flex-direction:column;min-height:210px;border:1.5px solid var(--field-line);border-radius:20px;background:var(--card);transition:border-color 140ms ease,box-shadow 140ms ease}
+.paper:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px var(--butter)}
+.paper textarea{flex:1;width:100%;min-height:130px;padding:18px 20px 4px;border:0;border-radius:20px;outline:0;background:none;resize:none;font-size:1.125rem;line-height:1.55}
+.paper textarea::placeholder{color:var(--muted);opacity:1}
+.paper-foot{display:flex;align-items:center;gap:18px;min-height:50px;padding:0 20px 5px}
+.paper-foot small{margin-left:auto}
+.paper-foot .is-over{color:var(--alarm);font-weight:560}
+
+@media(min-width:900px){
+ .files{flex:1 1 0;padding-bottom:18px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+ .file>.icon-button{margin-right:0}
+ .actions{margin-top:6px}
+ .write .actions{margin-top:18px}
+ .paper{min-height:0}
+ .actions .send{min-width:190px;padding:0 26px}
+}
+@media(max-width:899px){
+ .composer{flex:1}
+ .drop{flex:none;margin-top:18px;padding:26px 16px 28px;border:0;border-radius:22px}
+ .drop .folder{width:164px;height:118px}
+ .drop-title{font-size:1.6875rem;margin-top:4px}
+ .drop-detail{font-size:1rem;margin:7px 0 22px}
+ .drop .button{width:100%;max-width:340px}
+ .queue,.write{margin-top:28px}
+ .switch button{font-size:1.0625rem}
+ .add-top{display:none}
+ .files{flex:none;margin-top:22px;padding:0 15px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+ .file{min-height:90px}
+ .add-bottom{display:flex;min-height:56px;margin-top:20px;font-size:1.0625rem}
+ .actions{position:sticky;bottom:0;z-index:2;flex-direction:column;align-items:stretch;gap:14px;margin:auto calc(var(--gutter)*-1) 0;padding:20px var(--gutter) max(20px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 18px)}
+ .actions .assurance{padding-left:3px}
+ .actions .button{min-height:58px;font-size:1.125rem}
+ /* The keyboard covers anything pinned to the bottom, so Send follows the text box instead. */
+ .write .actions{position:static;margin:0;padding:14px 0 24px;flex-direction:column-reverse}
+ .write h2{margin-bottom:16px}
+ .write .paper{flex:none;min-height:34svh}
+}
+/* An upright tablet shows received items below, so Send stays with its list. */
+@media(min-width:600px) and (max-width:899px) and (min-height:800px){
+ .composer{flex:none}
+ .actions{position:static;margin-top:22px;padding:0}
+}
+/* A phone on its side has no room for a pinned bar. */
+@media(max-width:899px) and (max-height:460px){
+ .actions{position:static}
+}

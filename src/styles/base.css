@@ -1,0 +1,80 @@
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;background:var(--desk)}
+body{margin:0;min-height:100%;background:var(--desk);color:var(--ink);font:400 1rem/1.5 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html:has(dialog[open]){overflow:hidden}
+html:has(dialog[open]) body{padding-right:var(--scrollbar,0px)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.022em;line-height:1.15;text-wrap:balance}
+h1{font-size:1.875rem}
+h2{font-size:1.625rem}
+h3{font-size:1.125rem;letter-spacing:-.012em}
+p{color:var(--muted);text-wrap:pretty}
+p b{color:var(--ink);font-weight:550;overflow-wrap:anywhere}
+strong{font-weight:600}
+small{display:block;font-size:0.875rem;line-height:1.4;color:var(--muted)}
+svg{display:block;flex:none;width:20px;height:20px;stroke-width:1.9}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:3px}
+[data-focus]:focus{outline:none}
+::selection{background:var(--butter);color:var(--on-butter)}
+
+button,input,textarea{font:inherit;color:inherit}
+button,.button,.text-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;text-decoration:none;user-select:none}
+button:disabled{cursor:default}
+
+.button{min-height:46px;padding:0 19px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font-size:0.9375rem;font-weight:560;line-height:1.2;white-space:nowrap;transition:transform 140ms var(--out),background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}
+.button:active:not(:disabled){transform:scale(.97)}
+.button.is-round{border-radius:99px;min-height:46px;padding:0 24px}
+.button.solid{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
+.button.solid:disabled{background:var(--well);border-color:var(--well);color:var(--muted)}
+.button.is-done{color:var(--leaf)}
+
+/* The one button with weight. It sits on a lip and presses into the page. */
+.button.send{min-height:54px;border:0;border-radius:14px;background:var(--butter);color:var(--on-butter);font-size:1.0625rem;font-weight:620;box-shadow:0 3px 0 var(--butter-lip);transition:transform 220ms var(--out),box-shadow 220ms var(--out),background-color 140ms ease}
+.button.send:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--butter-lip);transition-duration:40ms}
+.button.send:disabled{background:var(--well);color:var(--muted);box-shadow:none}
+
+.icon-button{position:relative;width:44px;height:44px;flex:none;border-radius:13px;color:var(--ink);transition:transform 140ms var(--out),background-color 140ms ease}
+.icon-button:active{transform:scale(.93)}
+.icon-button.is-done{color:var(--leaf)}
+.text-button{min-height:44px;padding:0 4px;font-size:0.9375rem;font-weight:560;color:var(--ink);text-decoration:underline;text-decoration-color:var(--field-line);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color 140ms ease}
+.text-button svg{width:17px;height:17px}
+.text-button.is-danger{color:var(--alarm)}
+@media(hover:hover) and (pointer:fine){
+ .button:hover:not(:disabled){border-color:var(--field-line)}
+ .button.solid:hover:not(:disabled){background:color-mix(in srgb,var(--solid) 86%,var(--paper));border-color:transparent}
+ .button.send:hover:not(:disabled){background:var(--butter-press)}
+ .icon-button:hover{background:var(--well)}
+ .text-button:hover{text-decoration-color:currentColor}
+}
+
+.meta{font-size:0.9375rem;color:var(--muted)}
+.timer,.meter strong,.code-digits{font-variant-numeric:tabular-nums}
+.problem{color:var(--alarm);font-size:0.9375rem;line-height:1.4}
+.assurance{display:flex;align-items:center;gap:9px;font-size:0.9375rem;line-height:1.35}
+.assurance svg{width:18px;height:18px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.narrow-only{display:none}
+
+.tile{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:11px;overflow:hidden;background:var(--well)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card)}
+.tile-image{background:var(--sky)}
+.tile-video,.tile-doc{background:var(--lilac)}
+.tile-audio{background:var(--mint)}
+.tile-text,.tile-archive{background:var(--butter-tile)}
+.file-text{flex:1;min-width:0}
+.file-text strong{font-size:1rem;line-height:1.35}
+.file-name{display:flex;min-width:0}
+.file-name span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:pre}
+.file-name span:last-child{flex:none;white-space:pre}
+.file-name span:only-child{flex:0 1 auto}
+.dot{white-space:pre;margin:0 .12em}
+.nowrap{white-space:nowrap}
+
+.toast{position:fixed;inset:auto auto 26px 50%;margin:0;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(430px,100vw - 32px);padding:13px 18px;border:0;border-radius:14px;background:var(--solid);color:var(--on-solid);font-size:0.9375rem;line-height:1.4;transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:transform 260ms var(--out),opacity 180ms ease;z-index:9}
+.toast:popover-open{display:flex}
+.toast:not(:popover-open){display:none}
+.toast.is-visible{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.toast button{min-height:44px;margin:-11px -6px;padding:0 6px;font-weight:620;color:var(--butter)}
+[data-theme=dark] .toast button{color:#6b4e00}
+@supports not selector(:popover-open){.toast{display:flex}}

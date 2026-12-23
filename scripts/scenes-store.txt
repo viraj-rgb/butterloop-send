@@ -1,0 +1,69 @@
+import {useSyncExternalStore} from 'react'
+import {Session} from './session.js'
+
+const query=new URLSearchParams(location.search)
+const MB=1024*1024
+const phone=innerWidth<900
+const peer=phone?'Windows PC':'iPhone'
+if(query.has('theme'))document.documentElement.dataset.theme=query.get('theme')
+
+const fake=(name,size)=>{const f=new File([new Uint8Array(8)],name);Object.defineProperty(f,'size',{value:size});return f}
+const picture=async(name,a,b,size)=>{
+ const c=document.createElement('canvas');c.width=480;c.height=360
+ const g=c.getContext('2d')
+ g.fillStyle=a;g.fillRect(0,0,480,360);g.fillStyle='#ffe9a8';g.beginPath();g.arc(350,95,42,0,7);g.fill()
+ g.fillStyle=b;g.beginPath();g.moveTo(0,360);g.lineTo(0,240);g.lineTo(150,130);g.lineTo(260,250);g.lineTo(340,190);g.lineTo(480,300);g.lineTo(480,360);g.fill()
+ const blob=await new Promise(done=>c.toBlob(done,'image/jpeg'))
+ const f=new File([blob],name);if(size)Object.defineProperty(f,'size',{value:size});return f
+}
+const heic=fake('IMG_0422.HEIC',3.8*MB),notes=fake('Project notes.pdf',2*MB)
+const lake=await picture('Lake at Pawna, second evening.jpg','#9fd3e6','#2f6f58',4.4*MB)
+const hill=await picture('IMG_0431.jpg','#f3b27a','#7a3f35',2.9*MB)
+const many=[heic,notes,lake,hill,fake('Walkthrough final v3.mov',148*MB),fake('site-assets.zip',22.4*MB),fake('voice memo.m4a',900*1024)]
+const text=(body,ago=0,saved=false)=>({id:'t'+body.length+ago,kind:'text',text:body,from:peer,at:Date.now()-ago*60000,saved})
+const file=(blob,name=blob.name,saved=false,disk=false)=>({id:'f'+name,kind:'file',name,size:blob.size,blob:disk?null:blob,saved,disk,at:Date.now()})
+const meet=text('Meet by the library at 4.\nI’ll bring the project files.')
+const both=[file(fake('IMG_0421.HEIC',3.6*MB)),meet]
+const task=(files,extra)=>({files,total:files.reduce((n,f)=>n+f.size,0),index:0,done:0,id:'x',...extra})
+const on={phase:'connected',peer}
+const wait={phase:'waiting',code:'843337',end:Date.now()+290000}
+
+const SCENES={
+ starting:{phase:'starting'},
+ waiting:wait,
+ 'waiting-last-minute':{...wait,end:Date.now()+42000},
+ 'waiting-queued':{...wait,queue:[heic,notes]},
+ 'code-wrong':{phase:'error',reason:'code',error:'That code didn’t work. Check the other device.'},
+ expired:{phase:'error',reason:'expired',error:'Codes last five minutes.'},
+ connecting:{phase:'connecting'},
+ verify:{phase:'verify',peer,words:'lime  autumn  lilac'},
+ confirmed:{phase:'verify',peer,words:'lime  autumn  lilac',confirmed:true},
+ failed:{phase:'error',reason:'failed',error:'Put both devices on the same Wi-Fi or hotspot, then try again.'},
+ ended:{phase:'error',reason:'ended',error:'The other device closed the page or lost its connection.',queue:[heic,notes],inbox:both},
+ empty:on,
+ connected:{...on,inbox:both},
+ queue:{...on,queue:[heic,notes]},
+ 'queue-many':{...on,queue:many,inbox:both},
+ asking:{...on,queue:[heic,notes],outgoing:task([heic,notes])},
+ sending:{...on,queue:many,inbox:both,outgoing:task(many,{accepted:true,index:2,done:7.4*MB,rate:3.1*MB,elapsed:2600})},
+ delivered:{...on,sent:{count:2,total:5.8*MB},inbox:both},
+ offer:{...on,incoming:{...task(many),cap:512*MB},inbox:[meet]},
+ 'offer-blocked':{...on,incoming:{...task([many[4]]),blocked:true,cap:180*MB},inbox:both},
+ receiving:{...on,incoming:task(many,{accepted:true,index:4,done:92*MB,rate:9*MB,elapsed:9000}),inbox:[meet]},
+ inbox:{...on,inbox:[file(lake),text('https://maps.example.com/place/library',2),file(hill,hill.name,true),file(notes),file(fake('Raw footage 4K.mov',9e9),undefined,true,true),text('Shopping for tonight: rice, coriander, two limes, paneer, green chillies, curd, and the good ghee from the corner shop if they still have it. Ask about the mangoes too. If the shop is shut, the one near the station stays open till ten, but skip their paneer.\n\nAlso can you carry the blue umbrella back? It is by the door.',12)]},
+ weak:{...on,weak:true,inbox:both}
+}
+export const SCENE_NAMES=Object.keys(SCENES)
+export const session=new Session()
+const scene=SCENES[query.get('scene')||'connected']
+session.start=()=>{}
+session.stop=()=>{}
+session.disconnect=()=>session.emit({...session.state,...wait,peer:'',inbox:[],incoming:null,outgoing:null})
+session.offer=files=>session.emit({outgoing:task(files,{accepted:true,done:1.6*MB,rate:MB,elapsed:4000})})
+session.cancel=()=>session.emit({outgoing:null})
+session.sendText=text=>{session.emit({sendingText:text,delivered:''});setTimeout(()=>{session.emit({sendingText:'',delivered:text});session.notice('Text delivered')},120);return true}
+session.approve=()=>session.emit({confirmed:true})
+session.accept=()=>session.emit({incoming:{...session.state.incoming,accepted:true,done:40*MB,rate:8*MB,elapsed:4000}})
+session.decline=()=>session.emit({incoming:null})
+session.emit(scene)
+export const useSession=()=>useSyncExternalStore(session.subscribe,session.snapshot)

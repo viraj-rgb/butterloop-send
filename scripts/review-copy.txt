@@ -1,0 +1,7 @@
+export const siteName='the second view'
+export const pairLink=code=>'Offline preview. Enter '+code+' in the second view.'
+export const scanHint='Offline, so type the digits instead.'
+export const privacyNote='Offline preview'
+export const howToPair='Open the second view at the top, then type the six digits from the first view into it. Codes last five minutes.'
+export const howItTravels='In this offline preview, files and text stay on this screen. The hosted app sends them straight from one browser to the other over an encrypted WebRTC connection.'
+export const onNeedsDevice=()=>parent.showPeer()

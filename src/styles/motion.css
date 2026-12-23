@@ -1,0 +1,41 @@
+@media(prefers-reduced-motion:no-preference){
+ .folder .front,.folder .note,.folder .photo,.letterbox .flag{transition:transform 260ms var(--out)}
+ .folder .eyes{transition:transform 140ms ease-out}
+ .folder .blink{transform-origin:78px 76px;animation:blink 2.6s 1.2s 2}
+ .folder.is-done{animation:hop 420ms var(--out)}
+ .folder.is-done .sparks path{transform-box:fill-box;transform-origin:center;animation:pop 420ms 120ms var(--out) backwards}
+ .loop-loader .run{animation:run 1.25s linear infinite}
+ .pairing-art.is-searching .pulse{animation:thread 1.7s var(--in-out) infinite alternate}
+ .track span{will-change:transform}
+ .meter.is-waiting .track span{animation:sweep 1.5s var(--in-out) infinite alternate}
+ dialog{transition:transform 220ms var(--out),opacity 180ms ease}
+ dialog::backdrop{transition:opacity 200ms ease}
+ dialog[data-closing]{transform:scale(.97);opacity:0;transition-duration:150ms}
+ dialog[data-closing]::backdrop{opacity:0;transition-duration:150ms}
+ @starting-style{
+  dialog[open]{transform:scale(.96);opacity:0}
+  dialog[open]::backdrop{opacity:0}
+  .file,.item,.offer{opacity:0;transform:translateY(-8px)}
+  .moment,.pair,.drop,.queue,.write{opacity:0}
+ }
+ .file,.item,.offer{transition:opacity 220ms ease,transform 260ms var(--out)}
+ .moment,.pair,.queue,.write{transition:opacity 200ms ease}
+ .drop{transition:opacity 200ms ease,background-color 180ms ease,border-color 180ms ease}
+ @media(max-width:899px){
+  dialog{transition:transform 380ms var(--drawer)}
+  dialog[data-dragging]{transition:none}
+  dialog[data-closing]{transform:translateY(100%);opacity:1;transition-duration:170ms}
+  @starting-style{dialog[open]{transform:translateY(100%);opacity:1}}
+ }
+}
+/* Without motion the drawings still change expression; only movement is removed. */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .loop-loader .run{stroke-dasharray:50 50}
+}
+@keyframes blink{0%,92%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes hop{40%{transform:translateY(-8px)}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes run{to{stroke-dashoffset:-100}}
+@keyframes thread{from{stroke-dashoffset:0}to{stroke-dashoffset:-88}}
+@keyframes sweep{to{transform:translateX(233%)}}

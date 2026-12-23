@@ -1,0 +1,16 @@
+# The pairing service behind send.butterloop.com. The page is deployed separately, see README.md.
+# Set the shared key once with: npx wrangler secret put PROXY_KEY
+name = "butterloop-send-api"
+main = "worker/api.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "butterloop-send"
+database_id = "3a816b90-bf04-4e1b-8b7f-77770ac5b289"
+migrations_dir = "drizzle"
+
+[observability]
+enabled = true

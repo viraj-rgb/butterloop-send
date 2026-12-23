@@ -1,0 +1,90 @@
+@font-face{font-family:Geist;src:url(/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Bricolage;src:url(/display.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Serif;src:url(/serif.woff2) format('woff2');font-style:italic;font-display:block}
+
+:root{
+ color-scheme:light;
+ --display:Bricolage,'Trebuchet MS',sans-serif;
+ --body:Geist,'Segoe UI',sans-serif;
+
+ --desk:#f1efe7;
+ --paper:#fcfbf6;
+ --card:#fff;
+ --well:#efeee6;
+ --bubble:#f3f2eb;
+ --line:#dfddd2;
+ --field-line:#8b897c;
+ --thumb:#fff;
+ --thumb-line:#dfddd2;
+ --ink:#21211d;
+ --muted:#64635a;
+ --solid:#21211d;
+ --on-solid:#fdfcf6;
+
+ /* Butter as a fill means "send". It is never used for text on paper. */
+ --butter:#ffda52;
+ --butter-press:#f7cd38;
+ --butter-lip:#dcab1d;
+ --butter-pale:#fff9e2;
+ --butter-hover:#fff4cb;
+ --butter-line:#e0c258;
+ --butter-tile:#fff0b0;
+ --on-butter:#21211d;
+
+ --mint:#def5e6;
+ --leaf:#126b48;
+ --sky:#e6f1fc;
+ --lilac:#ece7fb;
+ --amber:#8a5a00;
+ --amber-pale:#fdeecb;
+ --alarm:#a8321c;
+
+ --pen:#21211d;
+ --page-white:#fff;
+ --focus:#21211d;
+
+ --lift:0 1px 2px #21211d0a,0 10px 30px -18px #21211d2e;
+ --out:cubic-bezier(.23,1,.32,1);
+ --in-out:cubic-bezier(.77,0,.175,1);
+ --drawer:cubic-bezier(.32,.72,0,1);
+ --gutter:18px;
+}
+
+/* The same paper at night: warm, bordered rather than shadowed, butter kept as a fill. */
+[data-theme=dark]{
+ color-scheme:dark;
+ --desk:#12110f;
+ --paper:#1a1916;
+ --card:#23211d;
+ --well:#2e2c26;
+ --bubble:#2d2b25;
+ --line:#3b3830;
+ --field-line:#8a8678;
+ --thumb:#48443a;
+ --thumb-line:#5a5548;
+ --ink:#f4f0e4;
+ --muted:#b1ac9d;
+ --solid:#f4f0e4;
+ --on-solid:#1d1c18;
+
+ --butter:#f7cf49;
+ --butter-press:#e9bf34;
+ --butter-lip:#a37c10;
+ --butter-pale:#2c281a;
+ --butter-hover:#363120;
+ --butter-line:#7d6a2b;
+ --butter-tile:#4a4020;
+
+ --mint:#1f3a2c;
+ --leaf:#8fdcb4;
+ --sky:#24333f;
+ --lilac:#332f45;
+ --amber:#f2c66a;
+ --amber-pale:#40341a;
+ --alarm:#ff9c86;
+
+ --pen:#171613;
+ --page-white:#ece6d6;
+ --focus:#f7cf49;
+ --lift:none;
+}

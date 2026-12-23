@@ -1,0 +1,21 @@
+{
+ "name": "butterloop-send",
+ "type": "module",
+ "private": true,
+ "scripts": {
+  "build": "node scripts/build.mjs",
+  "dev": "node scripts/dev.mjs",
+  "test": "node --test tests/*.test.mjs",
+  "scenes": "node scripts/scenes.mjs"
+ },
+ "dependencies": {
+  "react": "19.3.1",
+  "react-dom": "19.3.1",
+  "lucide-react": "1.95.0",
+  "@noble/hashes": "1.8.0",
+  "qrcode": "1.5.4"
+ },
+ "devDependencies": {
+  "esbuild": "0.28.2"
+ }
+}

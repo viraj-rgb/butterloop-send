@@ -1,0 +1,47 @@
+.folder path,.folder circle,.folder ellipse,.letterbox *,.pairing-art *{stroke-linecap:round;stroke-linejoin:round}
+.folder{width:auto;height:auto;overflow:visible}
+.folder .back{fill:#e8ab1c;stroke:var(--pen);stroke-width:2.1}
+.folder .paper{fill:var(--page-white);stroke:var(--pen);stroke-width:2.1}
+.folder .note path:last-child{fill:none;stroke:var(--pen);stroke-width:1.8}
+.folder .mint{fill:#95dcc0;stroke:var(--pen);stroke-width:1.7}
+.folder .pine{fill:#156f4c;stroke:var(--pen);stroke-width:1.7}
+.folder .sun{fill:#fff0b0;stroke:var(--pen);stroke-width:1.7}
+.folder .flap{fill:#ffda52;stroke:var(--pen);stroke-width:2.3}
+.folder .eyes circle{fill:var(--pen)}
+.folder .eyes path,.folder .mouth{fill:none;stroke:var(--pen);stroke-width:2}
+.folder .gasp{fill:var(--pen)}
+.folder .sparks path{fill:#e8ab1c}
+.folder .sparks .ink{fill:var(--ink)}
+.folder .front{transform-origin:84px 100px}
+.folder.is-open .front{transform:perspective(320px) rotateX(-24deg) translateY(2px)}
+.folder.is-open .note{transform:translate(-4px,-8px) rotate(-5deg)}
+.folder.is-open .photo{transform:translate(5px,-10px) rotate(5deg)}
+.folder .note,.folder .photo{transform-origin:75px 60px}
+.folder.is-sad .sparks{opacity:0}
+
+.letterbox{width:96px;height:84px}
+.letterbox *{stroke:var(--ink);stroke-width:2.1;fill:var(--card)}
+.letterbox .post{fill:var(--well)}
+.letterbox .body{fill:var(--mint)}
+.letterbox .slot,.letterbox .flag>path:first-child{fill:none}
+.letterbox .cloth{fill:var(--butter)}
+.letterbox .pin{fill:var(--ink)}
+.letterbox .flag{transform-origin:64px 38px;transform:rotate(90deg)}
+.letterbox.is-raised .flag{transform:none}
+.letterbox g.flag{stroke:none}
+
+.pairing-art{width:210px;height:92px;overflow:visible}
+.pairing-art *{fill:none;stroke:var(--pen);stroke-width:2.2}
+[data-theme=dark] .pairing-art .string{stroke:var(--ink)}
+.pairing-art .screen{fill:var(--page-white)}
+.pairing-art .laptop .base{fill:#ffda52}
+.pairing-art .handset .screen{fill:#95dcc0}
+.pairing-art circle{fill:var(--pen);stroke:none}
+.pairing-art .string{stroke:var(--ink)}
+.pairing-art.is-searching .string{stroke:var(--line);stroke-width:2.6}
+.pairing-art .pulse{stroke:var(--ink);stroke-dasharray:12 88;opacity:0}
+.pairing-art.is-searching .pulse{opacity:1}
+
+.loop-loader{width:34px;height:20px}
+.loop-loader path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;opacity:.18}
+.loop-loader .run{opacity:1;stroke-dasharray:26 74}
