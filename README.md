@@ -33,9 +33,9 @@
 | React 19 and esbuild | The page: a single small bundle, no framework server |
 | WebRTC data channel | Carries files and text, encrypted between the browsers |
 | Cloudflare Worker and D1 | Holds a pairing code for five minutes at most, then deletes it |
-| Cloudflare TURN (optional) | Passes the encrypted data along when a network blocks direct connections. It cannot read it |
+| Cloudflare TURN (optional, off on the live site) | Passes the encrypted data along when a network blocks direct connections. It cannot read it |
 
-Limits: 100 files at a time. A phone can hold 180 MB of received files and a computer 512 MB. Chrome and Edge on a computer can save a single larger file straight to disk. Both tabs have to stay open during a transfer.
+Limits: 100 files at a time. A phone can hold 180 MB of received files and a computer 512 MB. Chrome and Edge on a computer can save a single larger file straight to disk. Both tabs have to stay open during a transfer. Some office, campus and mobile networks block direct connections; put both devices on the same Wi-Fi or a phone hotspot there.
 
 ## Development
 

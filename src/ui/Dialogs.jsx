@@ -13,7 +13,7 @@ export function Help({close,narrow,dark,setDark}){
    <li><strong>Send, either way.</strong> The other device accepts files first. Text arrives straight away. Save what you receive before you leave.</li>
   </ol>
   <div className="answers">
-   <details name="help"><summary>It won’t connect</summary><p>Check that both devices are online and keep this page open on each, then get a new code. If one network blocks everything but websites, try a phone hotspot.</p></details>
+   <details name="help"><summary>It won’t connect</summary><p>Put both devices on the same Wi-Fi, or share a phone hotspot. Some office, campus and mobile networks block direct connections.</p></details>
    <details name="help"><summary>Will my photos lose quality?</summary><p>Nothing is compressed here, and every file is checked against the original when it lands. An iPhone may convert a photo before handing it over. For the exact original, export the unmodified photo to Files and send that.</p></details>
    <details name="help"><summary>Where do my files go?</summary><p>{howItTravels}</p><p>A direct connection can show your network address to the other device, so pair only with devices you trust.</p></details>
    <details name="help"><summary>Why keep the page open?</summary><p>The two pages are the connection. Closing one, or locking the phone, stops anything still moving.</p></details>

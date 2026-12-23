@@ -19,7 +19,7 @@ export function thisDevice(){
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
 const trusted=new Set(['iPhone','iPad','Android','Windows PC','Mac','Linux PC','Browser'])
-const errorMsg='Couldn’t connect the two devices. Check that both are online, then try again.'
+const errorMsg='Put both devices on the same Wi-Fi or hotspot, then try again.'
 const words='acorn apple apricot arrow atlas autumn badge bamboo beach berry birch bloom boat breeze brook cactus canyon cedar cherry cloud coral crane creek dawn denim dune echo elm ember fern field finch flame forest frost garden glass gold grape grass harbor hazel hill honey iris island ivy jade kite kiwi lake leaf lemon lilac lily lime lotus maple mint moon moss oak ocean olive orbit orchid otter palm peach pear pebble pine plum pond poppy quartz rain reef river robin rose sage sail sand shell sky snow solar sparrow spring star stone sun tea tide tiger tulip valley wave willow wind winter wolf wood'.split(' ')
 const clean=name=>name.replace(/[/\\\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,'_').replace(/^\.+$/,'file')||'file'
 // One fixed decimal below 100, so a running counter keeps its width: 7.9 MB, 8.0 MB, 148 MB.
