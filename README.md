@@ -50,6 +50,10 @@ The development server keeps pairing codes in memory. Rebuild after editing the 
 
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) covers the interface, how transfers behave and how to publish your own copy.
 
+## Licence
+
+[MIT](LICENSE). Third-party parts keep their own licences.
+
 ---
 
 More from Butterloop: [Dragon Pass racing](https://github.com/viraj-rgb/butterloop-race) · [Party games](https://github.com/viraj-rgb/butterloop-play) · [Chess](https://github.com/viraj-rgb/butterloop-chess) · [butterloop.com](https://butterloop.com)
